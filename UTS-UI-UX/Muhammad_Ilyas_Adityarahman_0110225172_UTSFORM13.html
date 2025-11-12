@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Parkir</title>
+    <style>
+        /* CSS akan ditempatkan di sini */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border: 1px solid #000;
+            width: 600px;
+            box-sizing: border-box;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid #000;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            flex-grow: 1;
+        }
+
+        .search-bar label {
+            padding-left: 5px;
+            font-size: 1.2em;
+        }
+        
+        /* Menggunakan grid untuk tata letak detail sivitas akademika */
+        .academic-details {
+            display: grid;
+            grid-template-columns: 120px 1fr; /* Kolom label dan kolom nilai */
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ccc; /* Pemisah visual */
+        }
+        
+        .academic-details span {
+            font-weight: bold; /* Nilai data di-bold */
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .form-group input[type="text"] {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #000;
+            box-sizing: border-box;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            width: auto;
+            margin-right: 20px;
+        }
+
+        .upload-stnk {
+            display: flex;
+            gap: 10px;
+        }
+
+        .upload-stnk input[type="text"] {
+            flex-grow: 1;
+        }
+
+        .btn-browse {
+            padding: 8px 15px;
+            border: 1px solid #000;
+            background-color: #e0e0e0;
+            cursor: pointer;
+        }
+
+        .btn-register {
+            display: block;
+            width: 100px;
+            margin: 20px auto 0;
+            padding: 10px;
+            border: 1px solid #000;
+            background-color: #e0e0e0;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="search-bar">
+        <label for="search-akademika">🔍</label>
+        <input type="text" id="search-akademika" placeholder="search">
+    </div>
+    
+    <div class="academic-details">
+        <div>Nama Lengkap :</div>
+        <span>Nama Mahasiswa / Dosen</span>
+        
+        <div>Asal Prodi :</div>
+        <span>Asal Prodi</span>
+        
+        <div>Status :</div>
+        <span>Mahasiswa / Dosen</span>
+    </div>
+    
+    <form>
+        <div class="form-group radio-group">
+            <label>Jenis Kendaraan :</label>
+            <label><input type="radio" name="jenis-kendaraan" value="Motor" checked> Motor</label>
+            <label><input type="radio" name="jenis-kendaraan" value="Mobil"> Mobil</label>
+        </div>
+        
+        <div class="form-group">
+            <label for="nopol">NoPol</label>
+            <input type="text" id="nopol" name="nopol">
+        </div>
+        
+        <div class="form-group">
+            <label for="merk">Merk</label>
+            <input type="text" id="merk" name="merk">
+        </div>
+        
+        <div class="form-group upload-stnk">
+            <label for="stnk-file-path">Upload STNK</label>
+            <input type="text" id="stnk-file-path" name="stnk-file-path" readonly>
+            <input type="file" id="stnk-upload" name="stnk-upload" hidden>
+            <label for="stnk-upload" class="btn-browse">Browse</label>
+        </div>
+
+        <div class="btn-register">Daftar</div>
+    </form>
+</div>
+
+</body>
+</html>
